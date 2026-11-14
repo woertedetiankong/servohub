@@ -64,8 +64,9 @@ AppResult MitModeRun(void)
 
             kMitMode.traj.iq_max_A = get_app_MIT_max_current();
             kMitMode.traj.tq_set_NM = get_app_MIT_feedforward_torque() * get_app_Reduction_ratio_inv(); // 负载端转矩  转化 为电机端
-            kMitMode.traj.kp_pos_NM_rad = get_app_MIT_kp() * get_app_Reduction_ratio_inv();             // 转化为电机端增益
-            kMitMode.traj.kd_spd_NM_rad_s = get_app_MIT_kd() * get_app_Reduction_ratio_inv();           // 转化为电机端增益
+            // 转化为电机端增益：负载端力矩 = 电机端力矩 × 减速比，负载端角度 = 电机端角度 ÷ 减速比，所以除以减速比的平方
+            kMitMode.traj.kp_pos_NM_rad = get_app_MIT_kp() * get_app_Reduction_ratio_inv() * get_app_Reduction_ratio_inv();
+            kMitMode.traj.kd_spd_NM_rad_s = get_app_MIT_kd() * get_app_Reduction_ratio_inv() * get_app_Reduction_ratio_inv();
         }
         else
         {
