@@ -18,6 +18,9 @@ static MitMode_t kMitMode =
     .pos_tar_p_add = 0,
 };
 
+// 急停时停住的位置（电机端脉冲）：进入急停的那一拍锁存一次
+static int64_t kMitQuickStopPos = 0;
+
 AppResult MitModeInit(void)
 {
     set_app_Controlword(APP_CTRL_DISABLE); // 上升沿使能，初始化置0
@@ -77,7 +80,13 @@ AppResult MitModeRun(void)
     // 紧急停车（QuickStop）处理
     if (kMitMode.now_Controlword == APP_CTRL_EMERGENCY_BRAKE)
     {
-        kMitMode.traj.pos_tar_p = get_app_Motor_position_actual_value();
+        // 进入急停的那一拍锁存当前位置，之后用弹簧和阻尼停在那里。
+        // 若每拍都跟随当前位置，弹簧项恒为 0，负载下关节以 负载/Kd 的速度一直滑，转速达不到零速窗口，急停永远不结束。
+        if (kMitMode.pre_Controlword != APP_CTRL_EMERGENCY_BRAKE)
+        {
+            kMitQuickStopPos = get_app_Motor_position_actual_value();
+        }
+        kMitMode.traj.pos_tar_p = kMitQuickStopPos;
         kMitMode.traj.speed_tar_p_s = 0; // 如果处于急停状态，规划速度为0
 
         kMitMode.emergency_brake_mode = get_app_Quick_stop_option_code();
