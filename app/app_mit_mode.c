@@ -18,6 +18,10 @@ static MitMode_t kMitMode =
     .pos_tar_p_add = 0,
 };
 
+// 暂停时守住的位置（电机端脉冲）：暂停上升沿锁存一次，暂停期间不再跟随当前位置
+static bool kMitHaltLatched = false;
+static int64_t kMitHaltPos = 0;
+
 AppResult MitModeInit(void)
 {
     set_app_Controlword(APP_CTRL_DISABLE); // 上升沿使能，初始化置0
@@ -44,16 +48,26 @@ AppResult MitModeRun(void)
                 // 重新使能后初始化规划器
                 kMitMode.traj.iq_max_A = get_app_MIT_max_current();
                 MitTrajectoryPlanningInit(&kMitMode.traj);
+                kMitHaltLatched = false;
             }
 
             // 规划速度为0的情况：1. 暂停指令生效 2. 抱闸状态不为松闸
             if (get_app_Halt_running_cmd() == true || get_app_Brake_state() != BRAKE_STATE_RELEASED)
             {
-                kMitMode.traj.pos_tar_p = get_app_Motor_position_actual_value();
+                // 抱闸未松：每拍跟随当前位置，不与抱闸较劲。
+                // 暂停：只在上升沿锁存一次当前位置，之后用弹簧和阻尼守住它（与 PP 暂停后停住一致）。
+                // 若每拍都跟随当前位置，弹簧项恒为 0，负载下关节会以 负载/Kd 的速度一直滑走，解除暂停时再被猛拉回目标。
+                if (get_app_Brake_state() != BRAKE_STATE_RELEASED || kMitHaltLatched == false)
+                {
+                    kMitHaltPos = get_app_Motor_position_actual_value();
+                    kMitHaltLatched = (get_app_Brake_state() == BRAKE_STATE_RELEASED);
+                }
+                kMitMode.traj.pos_tar_p = kMitHaltPos;
                 kMitMode.traj.speed_tar_p_s = 0;
             }
             else
             {
+                kMitHaltLatched = false;
                 kMitMode.pos_tar_p_add = (float)(get_app_MIT_target_position() - get_app_Position_actual_value()) *
                                          get_app_Reduction_ratio() * get_app_P_load_2_motor();
                 kMitMode.traj.pos_tar_p = kMitMode.pos_tar_p_add + get_app_Motor_position_actual_value();
