@@ -459,8 +459,8 @@ Reduction_ratio_num,减速比分子,AppMotorConfig,RW,uint32,1,,,414,,Visible,,1
 Reduction_ratio_den,减速比分母,AppMotorConfig,RW,uint32,1,,,415,,Visible,,1,1,,,,Motor_revolutions
 Can_id,CAN ID,AppBaseConfig,RW,uint32,1,,,416,,Visible,,1,1,,,,
 Can_baudrate,CAN 波特率,AppBaseConfig,RW,uint32,1,,,417,"1000000,500000",Visible,,1,1,,,,
-MIT_kp,位置刚度,AppMotionParam,RW,single,1,,NM/rad,418,,Visible,,,1,,,,
-MIT_kd,速度阻尼系数,AppMotionParam,RW,single,1,,NM/(rad/s),419,,Visible,,,1,,,,
+MIT_kp,位置刚度,AppMotionParam,RW,single,1,,NM/rad,418,,Visible,,1,1,,,,
+MIT_kd,速度阻尼系数,AppMotionParam,RW,single,1,,NM/(rad/s),419,,Visible,,1,1,,,,
 Sys_cmd,系统指令,SystemCmd,RW,uint8,1,0,,420,"0: 无动作
 1: 当前位置回零
 2：参数保存到FLASH

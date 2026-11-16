@@ -193,6 +193,9 @@ typedef struct {
     float app_motion_param_Homing_speed_search_for_switch;
     float app_motion_param_Homing_speed_search_for_zero;
     float app_motion_param_Homing_acceleration;
+    uint32_t reserved_tail_padding_976; // 旧固件保存的参数块为976字节，最后4字节是结构体尾部填充（值为0），新字段从976开始
+    float app_motion_param_MIT_kp;
+    float app_motion_param_MIT_kd;
 }FLASH_PARAM_STRUCT;
 extern FLASH_PARAM_STRUCT kFlashStorage;
 

@@ -200,6 +200,8 @@ void flash_param_update(void)
     kFlashStorage.app_motion_param_Homing_speed_search_for_switch = kAppMotionParam.Homing_speed_search_for_switch;
     kFlashStorage.app_motion_param_Homing_speed_search_for_zero = kAppMotionParam.Homing_speed_search_for_zero;
     kFlashStorage.app_motion_param_Homing_acceleration = kAppMotionParam.Homing_acceleration;
+    kFlashStorage.app_motion_param_MIT_kp = kAppMotionParam.MIT_kp;
+    kFlashStorage.app_motion_param_MIT_kd = kAppMotionParam.MIT_kd;
 }
 
 void flash_param_init(void)
@@ -396,6 +398,8 @@ void flash_param_init(void)
     kAppMotionParam.Homing_speed_search_for_switch = kFlashStorage.app_motion_param_Homing_speed_search_for_switch;
     kAppMotionParam.Homing_speed_search_for_zero = kFlashStorage.app_motion_param_Homing_speed_search_for_zero;
     kAppMotionParam.Homing_acceleration = kFlashStorage.app_motion_param_Homing_acceleration;
+    kAppMotionParam.MIT_kp = kFlashStorage.app_motion_param_MIT_kp;
+    kAppMotionParam.MIT_kd = kFlashStorage.app_motion_param_MIT_kd;
 }
 /* USER CODE BEGIN AREA 1 */
 static HistoricalInfo kFlashHistoricalInfo;
