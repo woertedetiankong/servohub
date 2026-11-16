@@ -596,22 +596,7 @@ static bool IsFlashWriteGuard(FLASH_STORE_CMD store_cmd)
     static uint16_t write_count = 0;
     static uint16_t window_timer = 0;
 
-    if (IsFlashWriteOrErase(store_cmd))
-    {
-        // 若Flash擦写保护已锁定，重启驱动器才自动解锁
-        if (is_protected_locked)
-        {
-            return is_protected_locked;
-        }
-
-        if (write_count == 0)
-        {
-            window_timer = 0; // 窗口时间重置，开始计时
-        }
-        write_count++;
-    }
-
-    // 擦写动作触发窗口及次数检查
+    // 擦写动作触发窗口计时：每毫秒调用一次，与本次命令无关
     if (write_count > 0)
     {
         window_timer++; // 窗口时间增加1ms
@@ -620,13 +605,34 @@ static bool IsFlashWriteGuard(FLASH_STORE_CMD store_cmd)
             window_timer = 0;
             write_count = 0;
         }
-        else if (write_count >= STORE_MAX_WRITES_IN_WINDOW)
-        {
-            is_protected_locked = true; // 窗口内次数超限禁止擦写，并上锁
-        }
     }
 
-    return is_protected_locked;
+    // 只有写入或擦除命令才受保护限制，读取和空命令不受影响
+    if (!IsFlashWriteOrErase(store_cmd))
+    {
+        return false;
+    }
+
+    // 若Flash擦写保护已锁定，重启驱动器才自动解锁
+    if (is_protected_locked)
+    {
+        return true;
+    }
+
+    // 窗口内已擦写STORE_MAX_WRITES_IN_WINDOW次，本次禁止擦写，并上锁
+    if (write_count >= STORE_MAX_WRITES_IN_WINDOW)
+    {
+        is_protected_locked = true;
+        return true;
+    }
+
+    if (write_count == 0)
+    {
+        window_timer = 0; // 窗口时间重置，开始计时
+    }
+    write_count++;
+
+    return false;
 }
 
 /* USER CODE END AREA 1 */
