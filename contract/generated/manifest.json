@@ -15,7 +15,7 @@
     },
     {
       "path": "contract/schema/parameters.json",
-      "git_blob_sha": "3562e08c487774be2a27e649591cb8fdb210002f"
+      "git_blob_sha": "5002502d48ec8576625d27d021994ea8853fdbe2"
     },
     {
       "path": "contract/schema/product_contract.json",
@@ -23,10 +23,10 @@
     },
     {
       "path": "contract/schema/signals.json",
-      "git_blob_sha": "c03d4a051a6aa8725c7cd04302ca1f1bdca7712a"
+      "git_blob_sha": "9f4fc4450919cd1bf5e82d3081da5445ed6fbf0a"
     }
   ],
-  "schema_bundle_sha256": "ca017b51210bdde0a15c539930445d21c9a5443c032c6a210e4a417f2b9c5502",
+  "schema_bundle_sha256": "f45c7c5b3e85d94b4b2584be0d444e5481b8005d7aa516a0d4d0d93ef969af54",
   "generated_files": [
     "servo_contract_ids.h",
     "servo_contract_aliases.h",

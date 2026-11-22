@@ -461,40 +461,45 @@
         "rounding": "truncate_toward_zero",
         "overflow": "firmware_cast",
         "dependencies": [
-          "encoder.load_control_resolution"
+          "encoder.load_control_resolution",
+          "encoder.motor_control_resolution"
         ],
         "formula_id": "load_pps_to_rpm",
         "golden_context": {
-          "encoder.load_control_resolution": 524288.0
+          "encoder.load_control_resolution": 0.0,
+          "encoder.motor_control_resolution": 131072.0
         },
         "evidence": {
           "source": "communication/callback/cia402_od/Cia402_ObjectDictionary_Variable.c",
           "symbols": [
             "set_Target_velocity",
-            "get_Target_velocity"
+            "get_Target_velocity",
+            "PMSM_LOAD_ENC_LINE_P_N != 0u",
+            "PMSM_MOTOR_ENC_LINE_P_N"
           ],
           "support_sources": [
             "database/data_param.c"
           ],
           "status": "firmware_verified"
         },
-        "standard_semantics": "Wire count rate is converted to load RPM using Load_pps_2_rpm=60/Load_control_resolution."
+        "standard_semantics": "Wire count rate is converted to load RPM using Load_pps_2_rpm=60/Load_control_resolution, or 60/Motor_control_resolution when there is no load encoder (Load_control_resolution 0)."
       },
-      "effective_scale": 0.00011444091796875,
+      "effective_scale": 0.000457763671875,
       "context": {
-        "encoder.load_control_resolution": 524288.0
+        "encoder.load_control_resolution": 0.0,
+        "encoder.motor_control_resolution": 131072.0
       },
       "cases": [
         {
           "wire_value": -1000,
           "wire_le_hex": "18FCFFFF",
-          "product_value": -0.11444091796875,
+          "product_value": -0.457763671875,
           "roundtrip_wire": -1000
         },
         {
           "wire_value": -1,
           "wire_le_hex": "FFFFFFFF",
-          "product_value": -0.00011444091796875,
+          "product_value": -0.000457763671875,
           "roundtrip_wire": -1
         },
         {
@@ -506,13 +511,13 @@
         {
           "wire_value": 1,
           "wire_le_hex": "01000000",
-          "product_value": 0.00011444091796875,
+          "product_value": 0.000457763671875,
           "roundtrip_wire": 1
         },
         {
           "wire_value": 1000,
           "wire_le_hex": "E8030000",
-          "product_value": 0.11444091796875,
+          "product_value": 0.457763671875,
           "roundtrip_wire": 1000
         }
       ]
@@ -644,27 +649,32 @@
         "rounding": "truncate_toward_zero",
         "overflow": "firmware_cast",
         "dependencies": [
-          "encoder.load_control_resolution"
+          "encoder.load_control_resolution",
+          "encoder.motor_control_resolution"
         ],
         "formula_id": "load_pps_to_rpm",
         "golden_context": {
-          "encoder.load_control_resolution": 524288.0
+          "encoder.load_control_resolution": 524288.0,
+          "encoder.motor_control_resolution": 131072.0
         },
         "evidence": {
           "source": "communication/callback/cia402_od/Cia402_ObjectDictionary_Variable.c",
           "symbols": [
-            "get_Velocity_actual_value"
+            "get_Velocity_actual_value",
+            "PMSM_LOAD_ENC_LINE_P_N != 0u",
+            "PMSM_MOTOR_ENC_LINE_P_N"
           ],
           "support_sources": [
             "database/data_param.c"
           ],
           "status": "firmware_verified"
         },
-        "standard_semantics": "Actual load RPM is converted to the CiA402 velocity count-rate domain using Load_rpm_2_pps."
+        "standard_semantics": "Actual load RPM is converted to the CiA402 velocity count-rate domain using Load_rpm_2_pps. Load_rpm_2_pps uses the motor encoder resolution when there is no load encoder (Load_control_resolution 0)."
       },
       "effective_scale": 0.00011444091796875,
       "context": {
-        "encoder.load_control_resolution": 524288.0
+        "encoder.load_control_resolution": 524288.0,
+        "encoder.motor_control_resolution": 131072.0
       },
       "cases": [
         {

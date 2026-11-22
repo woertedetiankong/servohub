@@ -108,7 +108,12 @@ def effective_scale(conversion: dict) -> float:
         return float(conversion["scale"])
     context = conversion["golden_context"]
     if conversion["formula_id"] == "load_pps_to_rpm":
-        return 60.0 / float(context["encoder.load_control_resolution"])
+        # database/data_param.c: Load_pps_2_rpm uses the load encoder's resolution, or the motor encoder's when there is
+        # no load encoder (PMSM_LOAD_ENC_LINE_P_N == 0, which also leaves Load_control_resolution at 0).
+        load = float(context["encoder.load_control_resolution"]); motor = float(context["encoder.motor_control_resolution"])
+        resolution = load if load != 0 else motor
+        if resolution <= 0: fail("load_pps_to_rpm needs a positive load or motor control resolution")
+        return 60.0 / resolution
     if conversion["formula_id"] == "rated_current_per_mille_peak":
         return float(context["motor.rated_current"]) * 1.414213562373 / 1000.0
     fail(f"unsupported formula {conversion.get('formula_id')}")
