@@ -324,8 +324,9 @@ static inline void fdcan_cia402_handle(FDCAN_DeviceTypeDef* bsp_fdcan)
     bsp_fdcan->tx_data[6] = (obj_data >> 16) & 0xFF;
     bsp_fdcan->tx_data[7] = (obj_data >> 24) & 0xFF;
 
-    // Send response
-    HAL_FDCAN_AddMessageToTxFifoQ(bsp_fdcan->handle, &bsp_fdcan->tx_can, bsp_fdcan->tx_data);
+    // Send response: bsp_can_send_message() fills the whole frame header (8 data bytes, standard ID);
+    // tx_can on its own only ever had its Identifier set (bsp_fdcan_set_id), so DataLength stayed 0
+    bsp_can_send_message(bsp_fdcan, bsp_fdcan->id, false, false, bsp_fdcan->tx_data, CAN_DATA_LEN_MAX);
 }
 #endif // USE_CIA402
 
