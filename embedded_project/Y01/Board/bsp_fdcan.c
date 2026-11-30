@@ -72,7 +72,7 @@ HAL_StatusTypeDef bsp_fdcan_init(void)
     bsp_fdcan.handle->Init.TransmitPause = ENABLE;                      // 启用发送暂停
     bsp_fdcan.handle->Init.ProtocolException = DISABLE;                 // 禁用协议异常处理
     bsp_fdcan.handle->Init.MessageRAMOffset = 0;                        // 消息RAM偏移量为0
-    bsp_fdcan.handle->Init.StdFiltersNbr = 2;                           // 标准滤波器数量
+    bsp_fdcan.handle->Init.StdFiltersNbr = 3;                           // 标准滤波器数量
     bsp_fdcan.handle->Init.ExtFiltersNbr = 3;                           // 扩展滤波器数量
     bsp_fdcan.handle->Init.TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION;   // TX FIFO模式
 
@@ -108,6 +108,13 @@ HAL_StatusTypeDef bsp_fdcan_init(void)
     bsp_fdcan.sFilterConfig.FilterType = FDCAN_FILTER_MASK;             // 掩码过滤模式
     bsp_fdcan.sFilterConfig.FilterID1 = bsp_fdcan.id;       // 基准ID：高4位任意（设为0），低7位为目标节点号
     bsp_fdcan.sFilterConfig.FilterID2 = CANOPEN_ID_MAX;     // 掩码：高4位0（不关心功能码），低7位1（严格匹配节点号）
+    ret = HAL_FDCAN_ConfigFilter(bsp_fdcan.handle, &bsp_fdcan.sFilterConfig);
+    if (ret != HAL_OK) return ret;
+    /* 第三组滤波器：接收其他节点的心跳/节点保护帧 (0x701~0x77F)，供消费者心跳 0x1016 监视主站 */
+    bsp_fdcan.sFilterConfig.FilterIndex = CANID_STD_FILTER_FUNC_HEARTBEAT; // 滤波器索引
+    bsp_fdcan.sFilterConfig.FilterType = FDCAN_FILTER_RANGE;            // 范围过滤模式
+    bsp_fdcan.sFilterConfig.FilterID1 = 0x701;              // 节点 1 的心跳
+    bsp_fdcan.sFilterConfig.FilterID2 = 0x700 + CANOPEN_ID_MAX; // 节点 127 的心跳
     ret = HAL_FDCAN_ConfigFilter(bsp_fdcan.handle, &bsp_fdcan.sFilterConfig);
     if (ret != HAL_OK) return ret;
     // 激活FIFO0新消息中断
