@@ -116,19 +116,27 @@ static mavlink_status_t status;
 static mavlink_message_t send_msg;
 static uint16_t mavlink_parse_fail_cnt = 0;  // 解析失败计数器
 
+static void mavlink_handle_message(Axis *axis, AxisDw *axis_dw);
+
 void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_t len)
 {
-    bool is_mavlink_parse_success = false;
+    static uint8_t one_reply[MAVLINK_MAX_PACKET_LEN];
+    uint32_t tx_len = 0;
 
     if (len > MAVLINK_RECV_BUFF_SIZE) {
         len = MAVLINK_RECV_BUFF_SIZE;
     }
 
+    // 一次 UART 空闲中断可能带来多帧：每解析出一帧就处理一帧，回复依次放进发送缓冲区，最后一起发送
     for (uint32_t i = 0; i < len; i++) {
         if (mavlink_parse_char(MAVLINK_COMM_0, rx_data[i], &msg, &status)) {
             mavlink_parse_fail_cnt = 0;  // 解析成功，重置失败计数器
-            is_mavlink_parse_success = true;
-            break;
+            mavlink_handle_message(axis, axis_dw);
+            uint16_t n = mavlink_msg_to_send_buffer(one_reply, &send_msg);
+            if (tx_len + n <= MAVLINK_SEND_BUFF_SIZE) {
+                memcpy(&mavlink_tx_buff[tx_len], one_reply, n);
+                tx_len += n;
+            }
         }
         else {
             // 解析失败，增加计数器
@@ -145,10 +153,13 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
         }
     }
 
-    if (!is_mavlink_parse_success) {
-        return;
+    if (tx_len > 0) {
+        CallSendCallback(mavlink_tx_buff, tx_len);
     }
+}
 
+static void mavlink_handle_message(Axis *axis, AxisDw *axis_dw)
+{
     uint8_t sys_id = get_app_Sys_id();
     uint8_t comp_id = get_app_Comp_id();
 
@@ -1608,9 +1619,6 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
 
         MotorCtlParamSetUpdata(axis);
     }
-
-    len = mavlink_msg_to_send_buffer(mavlink_tx_buff, &send_msg);
-    CallSendCallback(mavlink_tx_buff, len);
 }
 
 void RegisterSendCallback(MavlinkSendCallbackFunction callback)
