@@ -897,20 +897,35 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_PmsmConfig:
                 mavlink_msg_pmsmconfig_decode(&msg, (mavlink_pmsmconfig_t *)&pmsm_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.b = pmsm_config_t.b;}
+                pmsm_config_t.b = axis->pmsm_config.b;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.fc = pmsm_config_t.fc;}
+                pmsm_config_t.fc = axis->pmsm_config.fc;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.flux = pmsm_config_t.flux;}
+                pmsm_config_t.flux = axis->pmsm_config.flux;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.j = pmsm_config_t.j;}
+                pmsm_config_t.j = axis->pmsm_config.j;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.ld = pmsm_config_t.ld;}
+                pmsm_config_t.ld = axis->pmsm_config.ld;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.lq = pmsm_config_t.lq;}
+                pmsm_config_t.lq = axis->pmsm_config.lq;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.peak_current = pmsm_config_t.peak_current;}
+                pmsm_config_t.peak_current = axis->pmsm_config.peak_current;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.pn = pmsm_config_t.pn;}
+                pmsm_config_t.pn = axis->pmsm_config.pn;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.r = pmsm_config_t.r;}
+                pmsm_config_t.r = axis->pmsm_config.r;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.rated_current = pmsm_config_t.rated_current;}
+                pmsm_config_t.rated_current = axis->pmsm_config.rated_current;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.speed_max_rpm = pmsm_config_t.speed_max_rpm;}
+                pmsm_config_t.speed_max_rpm = axis->pmsm_config.speed_max_rpm;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.tp_s = pmsm_config_t.tp_s;}
+                pmsm_config_t.tp_s = axis->pmsm_config.tp_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.tc_s = pmsm_config_t.tc_s;}
+                pmsm_config_t.tc_s = axis->pmsm_config.tc_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.enc_line_p_n = pmsm_config_t.enc_line_p_n;}
+                pmsm_config_t.enc_line_p_n = axis->pmsm_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pmsm_config.kt = pmsm_config_t.kt;}
+                pmsm_config_t.kt = axis->pmsm_config.kt;
                 mavlink_msg_pmsmconfig_encode(sys_id, comp_id, &send_msg, (mavlink_pmsmconfig_t *)&pmsm_config_t);
                 break;
             case MAVLINK_MSG_ID_ElecIdSinInput:
@@ -924,12 +939,19 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_ElecIdSinConfig:
                 mavlink_msg_elecidsinconfig_decode(&msg, (mavlink_elecidsinconfig_t *)&elec_id_sin_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.dt_s = elec_id_sin_config_t.dt_s;}
+                elec_id_sin_config_t.dt_s = axis->elec_id_sin_config.dt_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.end_fs_Hz = elec_id_sin_config_t.end_fs_Hz;}
+                elec_id_sin_config_t.end_fs_Hz = axis->elec_id_sin_config.end_fs_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.i_max_A = elec_id_sin_config_t.i_max_A;}
+                elec_id_sin_config_t.i_max_A = axis->elec_id_sin_config.i_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.init_fs_Hz = elec_id_sin_config_t.init_fs_Hz;}
+                elec_id_sin_config_t.init_fs_Hz = axis->elec_id_sin_config.init_fs_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.target_time_s = elec_id_sin_config_t.target_time_s;}
+                elec_id_sin_config_t.target_time_s = axis->elec_id_sin_config.target_time_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.u_max_V = elec_id_sin_config_t.u_max_V;}
+                elec_id_sin_config_t.u_max_V = axis->elec_id_sin_config.u_max_V;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_id_sin_config.wait_time_s = elec_id_sin_config_t.wait_time_s;}
+                elec_id_sin_config_t.wait_time_s = axis->elec_id_sin_config.wait_time_s;
                 mavlink_msg_elecidsinconfig_encode(sys_id, comp_id, &send_msg, (mavlink_elecidsinconfig_t *)&elec_id_sin_config_t);
                 break;
             case MAVLINK_MSG_ID_MecIdOutput:
@@ -939,13 +961,21 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_MecIdConfig:
                 mavlink_msg_mecidconfig_decode(&msg, (mavlink_mecidconfig_t *)&mec_id_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.dt_s = mec_id_config_t.dt_s;}
+                mec_id_config_t.dt_s = axis->mec_id_config.dt_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.end_fs_Hz = mec_id_config_t.end_fs_Hz;}
+                mec_id_config_t.end_fs_Hz = axis->mec_id_config.end_fs_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.start_fs_Hz = mec_id_config_t.start_fs_Hz;}
+                mec_id_config_t.start_fs_Hz = axis->mec_id_config.start_fs_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.target_time_s = mec_id_config_t.target_time_s;}
+                mec_id_config_t.target_time_s = axis->mec_id_config.target_time_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.i_max_A = mec_id_config_t.i_max_A;}
+                mec_id_config_t.i_max_A = axis->mec_id_config.i_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.search_speed_max_rad_s = mec_id_config_t.search_speed_max_rad_s;}
+                mec_id_config_t.search_speed_max_rad_s = axis->mec_id_config.search_speed_max_rad_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.wait_time_s = mec_id_config_t.wait_time_s;}
+                mec_id_config_t.wait_time_s = axis->mec_id_config.wait_time_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mec_id_config.signal_type = mec_id_config_t.signal_type;}
+                mec_id_config_t.signal_type = axis->mec_id_config.signal_type;
                 mavlink_msg_mecidconfig_encode(sys_id, comp_id, &send_msg, (mavlink_mecidconfig_t *)&mec_id_config_t);
                 break;
             case MAVLINK_MSG_ID_NotchFilterInput:
@@ -967,7 +997,9 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_InputShapingInput:
                 mavlink_msg_inputshapinginput_decode(&msg, (mavlink_inputshapinginput_t *)&input_shaping_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->input_shaping_input.pos_cmd_p = input_shaping_input_t.pos_cmd_p;}
+                input_shaping_input_t.pos_cmd_p = axis->input_shaping_input.pos_cmd_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->input_shaping_input.pos_cmd_p_init = input_shaping_input_t.pos_cmd_p_init;}
+                input_shaping_input_t.pos_cmd_p_init = axis->input_shaping_input.pos_cmd_p_init;
                 mavlink_msg_inputshapinginput_encode(sys_id, comp_id, &send_msg, (mavlink_inputshapinginput_t *)&input_shaping_input_t);
                 break;
             case MAVLINK_MSG_ID_InputShapingConfig:
@@ -984,11 +1016,17 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_PosSpeedCtlInput:
                 mavlink_msg_posspeedctlinput_decode(&msg, (mavlink_posspeedctlinput_t *)&pos_speed_ctl_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.pos_tar_p = pos_speed_ctl_input_t.pos_tar_p;}
+                pos_speed_ctl_input_t.pos_tar_p = axis->pos_speed_ctl_input.pos_tar_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.iq_max_A = pos_speed_ctl_input_t.iq_max_A;}
+                pos_speed_ctl_input_t.iq_max_A = axis->pos_speed_ctl_input.iq_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.speed_tar_p_s = pos_speed_ctl_input_t.speed_tar_p_s;}
+                pos_speed_ctl_input_t.speed_tar_p_s = axis->pos_speed_ctl_input.speed_tar_p_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.acc_tar_p_ss = pos_speed_ctl_input_t.acc_tar_p_ss;}
+                pos_speed_ctl_input_t.acc_tar_p_ss = axis->pos_speed_ctl_input.acc_tar_p_ss;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.position_offset_p = pos_speed_ctl_input_t.position_offset_p;}
+                pos_speed_ctl_input_t.position_offset_p = axis->pos_speed_ctl_input.position_offset_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_input.speed_offset_p_s = pos_speed_ctl_input_t.speed_offset_p_s;}
+                pos_speed_ctl_input_t.speed_offset_p_s = axis->pos_speed_ctl_input.speed_offset_p_s;
                 mavlink_msg_posspeedctlinput_encode(sys_id, comp_id, &send_msg, (mavlink_posspeedctlinput_t *)&pos_speed_ctl_input_t);
                 break;
             case MAVLINK_MSG_ID_PosSpeedCtlOutput:
@@ -1000,13 +1038,17 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
                 axis->pos_speed_ctl_config.aff = pos_speed_ctl_config_t.aff;
                 axis->pos_speed_ctl_config.vff = pos_speed_ctl_config_t.vff;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_config.enc_line_inv_p_n = pos_speed_ctl_config_t.enc_line_inv_p_n;}
+                pos_speed_ctl_config_t.enc_line_inv_p_n = axis->pos_speed_ctl_config.enc_line_inv_p_n;
                 axis->pos_speed_ctl_config.j_kt = pos_speed_ctl_config_t.j_kt;
                 axis->pos_speed_ctl_config.ki_s = pos_speed_ctl_config_t.ki_s;
                 axis->pos_speed_ctl_config.kp_p = pos_speed_ctl_config_t.kp_p;
                 axis->pos_speed_ctl_config.kp_s = pos_speed_ctl_config_t.kp_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_config.speed_max_rad_s = pos_speed_ctl_config_t.speed_max_rad_s;}
+                pos_speed_ctl_config_t.speed_max_rad_s = axis->pos_speed_ctl_config.speed_max_rad_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_config.tp_s = pos_speed_ctl_config_t.tp_s;}
+                pos_speed_ctl_config_t.tp_s = axis->pos_speed_ctl_config.tp_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pos_speed_ctl_config.mode = pos_speed_ctl_config_t.mode;}
+                pos_speed_ctl_config_t.mode = axis->pos_speed_ctl_config.mode;
                 axis->pos_speed_ctl_config.dob_wn_Hz = pos_speed_ctl_config_t.dob_wn_Hz;
                 axis->pos_speed_ctl_config.dob_enable = pos_speed_ctl_config_t.dob_enable;
                 axis->pos_speed_ctl_config.dynamic_integration_enable = pos_speed_ctl_config_t.dynamic_integration_enable;
@@ -1015,19 +1057,29 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_MotorCtlSmConfig:
                 mavlink_msg_motorctlsmconfig_decode(&msg, (mavlink_motorctlsmconfig_t *)&motor_ctl_sm_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.mode = motor_ctl_sm_config_t.mode;}
+                motor_ctl_sm_config_t.mode = axis->motor_ctl_sm_config.mode;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.under_voltage_protection_V = motor_ctl_sm_config_t.under_voltage_protection_V;}
+                motor_ctl_sm_config_t.under_voltage_protection_V = axis->motor_ctl_sm_config.under_voltage_protection_V;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.over_voltage_protection_V = motor_ctl_sm_config_t.over_voltage_protection_V;}
+                motor_ctl_sm_config_t.over_voltage_protection_V = axis->motor_ctl_sm_config.over_voltage_protection_V;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.over_speed_protection_rad_s = motor_ctl_sm_config_t.over_speed_protection_rad_s;}
+                motor_ctl_sm_config_t.over_speed_protection_rad_s = axis->motor_ctl_sm_config.over_speed_protection_rad_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.under_temperature_protection_d = motor_ctl_sm_config_t.under_temperature_protection_d;}
+                motor_ctl_sm_config_t.under_temperature_protection_d = axis->motor_ctl_sm_config.under_temperature_protection_d;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.over_temperature_protection_d = motor_ctl_sm_config_t.over_temperature_protection_d;}
+                motor_ctl_sm_config_t.over_temperature_protection_d = axis->motor_ctl_sm_config.over_temperature_protection_d;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.position_following_error_protection = motor_ctl_sm_config_t.position_following_error_protection;}
+                motor_ctl_sm_config_t.position_following_error_protection = axis->motor_ctl_sm_config.position_following_error_protection;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.error_enable = motor_ctl_sm_config_t.error_enable;}
+                motor_ctl_sm_config_t.error_enable = axis->motor_ctl_sm_config.error_enable;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_config.over_current_protection_A = motor_ctl_sm_config_t.over_current_protection_A;}
+                motor_ctl_sm_config_t.over_current_protection_A = axis->motor_ctl_sm_config.over_current_protection_A;
                 mavlink_msg_motorctlsmconfig_encode(sys_id, comp_id, &send_msg, (mavlink_motorctlsmconfig_t *)&motor_ctl_sm_config_t);
                 break;
             case MAVLINK_MSG_ID_MotorCtlSmInput:
                 mavlink_msg_motorctlsminput_decode(&msg, (mavlink_motorctlsminput_t *)&motor_ctl_sm_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_ctl_sm_input.motor_enable = motor_ctl_sm_input_t.motor_enable;}
+                motor_ctl_sm_input_t.motor_enable = axis->motor_ctl_sm_input.motor_enable;
                 mavlink_msg_motorctlsminput_encode(sys_id, comp_id, &send_msg, (mavlink_motorctlsminput_t *)&motor_ctl_sm_input_t);
                 break;
             case MAVLINK_MSG_ID_MotorCtlSmOutput:
@@ -1037,24 +1089,33 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_CurrentCtlInput:
                 mavlink_msg_currentctlinput_decode(&msg, (mavlink_currentctlinput_t *)&current_ctl_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){memcpy(axis->current_ctl_input.idq_tar_A, current_ctl_input_t.idq_tar_A, sizeof(current_ctl_input_t.idq_tar_A));}
+                memcpy(current_ctl_input_t.idq_tar_A, axis->current_ctl_input.idq_tar_A, sizeof(current_ctl_input_t.idq_tar_A));
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){memcpy(axis->current_ctl_input.uabc_tar_V, current_ctl_input_t.uabc_tar_V, sizeof(current_ctl_input_t.uabc_tar_V));}
+                memcpy(current_ctl_input_t.uabc_tar_V, axis->current_ctl_input.uabc_tar_V, sizeof(current_ctl_input_t.uabc_tar_V));
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_input.iq_offset_A = current_ctl_input_t.iq_offset_A;}
+                current_ctl_input_t.iq_offset_A = axis->current_ctl_input.iq_offset_A;
                 mavlink_msg_currentctlinput_encode(sys_id, comp_id, &send_msg, (mavlink_currentctlinput_t *)&current_ctl_input_t);
                 break;
             case MAVLINK_MSG_ID_CurrentCtlConfig:
                 mavlink_msg_currentctlconfig_decode(&msg, (mavlink_currentctlconfig_t *)&current_ctl_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.i_noise_A = current_ctl_config_t.i_noise_A;}
+                current_ctl_config_t.i_noise_A = axis->current_ctl_config.i_noise_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.comp_du_V = current_ctl_config_t.comp_du_V;}
+                current_ctl_config_t.comp_du_V = axis->current_ctl_config.comp_du_V;
                 axis->current_ctl_config.bandwidth_percentage = current_ctl_config_t.bandwidth_percentage;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.dt_s = current_ctl_config_t.dt_s;}
+                current_ctl_config_t.dt_s = axis->current_ctl_config.dt_s;
                 axis->current_ctl_config.flux_wb = current_ctl_config_t.flux_wb;
                 axis->current_ctl_config.kp_ld = current_ctl_config_t.kp_ld;
                 axis->current_ctl_config.ki_ld = current_ctl_config_t.ki_ld;
                 axis->current_ctl_config.kp_lq = current_ctl_config_t.kp_lq;
                 axis->current_ctl_config.ki_lq = current_ctl_config_t.ki_lq;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.pwm_duty_cycle_max = current_ctl_config_t.pwm_duty_cycle_max;}
+                current_ctl_config_t.pwm_duty_cycle_max = axis->current_ctl_config.pwm_duty_cycle_max;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.elec_angle_compensation = current_ctl_config_t.elec_angle_compensation;}
+                current_ctl_config_t.elec_angle_compensation = axis->current_ctl_config.elec_angle_compensation;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->current_ctl_config.phase_dir = current_ctl_config_t.phase_dir;}
+                current_ctl_config_t.phase_dir = axis->current_ctl_config.phase_dir;
                 mavlink_msg_currentctlconfig_encode(sys_id, comp_id, &send_msg, (mavlink_currentctlconfig_t *)&current_ctl_config_t);
                 break;
             case MAVLINK_MSG_ID_CurrentCtlOutput:
@@ -1075,9 +1136,12 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_SpeedObsPllConfig:
                 mavlink_msg_speedobspllconfig_decode(&msg, (mavlink_speedobspllconfig_t *)&speed_obs_pll_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->speed_obs_pll_config.tp_s = speed_obs_pll_config_t.tp_s;}
+                speed_obs_pll_config_t.tp_s = axis->speed_obs_pll_config.tp_s;
                 axis->speed_obs_pll_config.wn_Hz = speed_obs_pll_config_t.wn_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->speed_obs_pll_config.enc_line_inv_p_n = speed_obs_pll_config_t.enc_line_inv_p_n;}
+                speed_obs_pll_config_t.enc_line_inv_p_n = axis->speed_obs_pll_config.enc_line_inv_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->speed_obs_pll_config.speed_obs_max_rad_s = speed_obs_pll_config_t.speed_obs_max_rad_s;}
+                speed_obs_pll_config_t.speed_obs_max_rad_s = axis->speed_obs_pll_config.speed_obs_max_rad_s;
                 mavlink_msg_speedobspllconfig_encode(sys_id, comp_id, &send_msg, (mavlink_speedobspllconfig_t *)&speed_obs_pll_config_t);
                 break;
             case MAVLINK_MSG_ID_SpeedObsPllOutput:
@@ -1087,12 +1151,19 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_ElecAngleIdConfig:
                 mavlink_msg_elecangleidconfig_decode(&msg, (mavlink_elecangleidconfig_t *)&elec_angle_id_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.id_max_A = elec_angle_id_config_t.id_max_A;}
+                elec_angle_id_config_t.id_max_A = axis->elec_angle_id_config.id_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.dt_s = elec_angle_id_config_t.dt_s;}
+                elec_angle_id_config_t.dt_s = axis->elec_angle_id_config.dt_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.method = elec_angle_id_config_t.method;}
+                elec_angle_id_config_t.method = axis->elec_angle_id_config.method;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.angle_add_rad = elec_angle_id_config_t.angle_add_rad;}
+                elec_angle_id_config_t.angle_add_rad = axis->elec_angle_id_config.angle_add_rad;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.wait_time_s = elec_angle_id_config_t.wait_time_s;}
+                elec_angle_id_config_t.wait_time_s = axis->elec_angle_id_config.wait_time_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.test_angle_rad = elec_angle_id_config_t.test_angle_rad;}
+                elec_angle_id_config_t.test_angle_rad = axis->elec_angle_id_config.test_angle_rad;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->elec_angle_id_config.current_slope_percentage = elec_angle_id_config_t.current_slope_percentage;}
+                elec_angle_id_config_t.current_slope_percentage = axis->elec_angle_id_config.current_slope_percentage;
                 mavlink_msg_elecangleidconfig_encode(sys_id, comp_id, &send_msg, (mavlink_elecangleidconfig_t *)&elec_angle_id_config_t);
                 break;
             case MAVLINK_MSG_ID_ElecAngleIdOutput:
@@ -1110,8 +1181,11 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_DirectionIdConfig:
                 mavlink_msg_directionidconfig_decode(&msg, (mavlink_directionidconfig_t *)&direction_id_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->direction_id_config.elec_angle_add_rad = direction_id_config_t.elec_angle_add_rad;}
+                direction_id_config_t.elec_angle_add_rad = axis->direction_id_config.elec_angle_add_rad;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->direction_id_config.current_slope_percentage = direction_id_config_t.current_slope_percentage;}
+                direction_id_config_t.current_slope_percentage = axis->direction_id_config.current_slope_percentage;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->direction_id_config.id_tar_max_A = direction_id_config_t.id_tar_max_A;}
+                direction_id_config_t.id_tar_max_A = axis->direction_id_config.id_tar_max_A;
                 mavlink_msg_directionidconfig_encode(sys_id, comp_id, &send_msg, (mavlink_directionidconfig_t *)&direction_id_config_t);
                 break;
             case MAVLINK_MSG_ID_DirectionIdOutput:
@@ -1125,10 +1199,15 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_MotorPosSensorConfig:
                 mavlink_msg_motorpossensorconfig_decode(&msg, (mavlink_motorpossensorconfig_t *)&motor_pos_sensor_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_pos_sensor_config.enc_line_p_n = motor_pos_sensor_config_t.enc_line_p_n;}
+                motor_pos_sensor_config_t.enc_line_p_n = axis->motor_pos_sensor_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_pos_sensor_config.init_pos_p = motor_pos_sensor_config_t.init_pos_p;}
+                motor_pos_sensor_config_t.init_pos_p = axis->motor_pos_sensor_config.init_pos_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_pos_sensor_config.pn = motor_pos_sensor_config_t.pn;}
+                motor_pos_sensor_config_t.pn = axis->motor_pos_sensor_config.pn;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_pos_sensor_config.elec_angle_bias_rad = motor_pos_sensor_config_t.elec_angle_bias_rad;}
+                motor_pos_sensor_config_t.elec_angle_bias_rad = axis->motor_pos_sensor_config.elec_angle_bias_rad;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->motor_pos_sensor_config.dir = motor_pos_sensor_config_t.dir;}
+                motor_pos_sensor_config_t.dir = axis->motor_pos_sensor_config.dir;
                 mavlink_msg_motorpossensorconfig_encode(sys_id, comp_id, &send_msg, (mavlink_motorpossensorconfig_t *)&motor_pos_sensor_config_t);
                 break;
             case MAVLINK_MSG_ID_MotorPosSensorOutput:
@@ -1142,9 +1221,13 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_PolePairsIdConfig:
                 mavlink_msg_polepairsidconfig_decode(&msg, (mavlink_polepairsidconfig_t *)&pole_pairs_id_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pole_pairs_id_config.elec_angle_add = pole_pairs_id_config_t.elec_angle_add;}
+                pole_pairs_id_config_t.elec_angle_add = axis->pole_pairs_id_config.elec_angle_add;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pole_pairs_id_config.enc_line_p_n = pole_pairs_id_config_t.enc_line_p_n;}
+                pole_pairs_id_config_t.enc_line_p_n = axis->pole_pairs_id_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pole_pairs_id_config.id_tar_max_A = pole_pairs_id_config_t.id_tar_max_A;}
+                pole_pairs_id_config_t.id_tar_max_A = axis->pole_pairs_id_config.id_tar_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->pole_pairs_id_config.current_slope_percentage = pole_pairs_id_config_t.current_slope_percentage;}
+                pole_pairs_id_config_t.current_slope_percentage = axis->pole_pairs_id_config.current_slope_percentage;
                 mavlink_msg_polepairsidconfig_encode(sys_id, comp_id, &send_msg, (mavlink_polepairsidconfig_t *)&pole_pairs_id_config_t);
                 break;
             case MAVLINK_MSG_ID_PolePairsIdOutput:
@@ -1158,11 +1241,17 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_TqFcIdConfig:
                 mavlink_msg_tqfcidconfig_decode(&msg, (mavlink_tqfcidconfig_t *)&tq_fc_id_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.enc_line_p_n = tq_fc_id_config_t.enc_line_p_n;}
+                tq_fc_id_config_t.enc_line_p_n = axis->tq_fc_id_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.iq_com_enable = tq_fc_id_config_t.iq_com_enable;}
+                tq_fc_id_config_t.iq_com_enable = axis->tq_fc_id_config.iq_com_enable;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.tq_com_enable = tq_fc_id_config_t.tq_com_enable;}
+                tq_fc_id_config_t.tq_com_enable = axis->tq_fc_id_config.tq_com_enable;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.fc_com_enable = tq_fc_id_config_t.fc_com_enable;}
+                tq_fc_id_config_t.fc_com_enable = axis->tq_fc_id_config.fc_com_enable;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.fc_p_com = tq_fc_id_config_t.fc_p_com;}
+                tq_fc_id_config_t.fc_p_com = axis->tq_fc_id_config.fc_p_com;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->tq_fc_id_config.fc_n_com = tq_fc_id_config_t.fc_n_com;}
+                tq_fc_id_config_t.fc_n_com = axis->tq_fc_id_config.fc_n_com;
                 mavlink_msg_tqfcidconfig_encode(sys_id, comp_id, &send_msg, (mavlink_tqfcidconfig_t *)&tq_fc_id_config_t);
                 break;
             case MAVLINK_MSG_ID_TqFcIdOutput:
@@ -1172,12 +1261,19 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_ReciprocalMotionConfig:
                 mavlink_msg_reciprocalmotionconfig_decode(&msg, (mavlink_reciprocalmotionconfig_t *)&reciprocal_motion_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.pos_tar1_p = reciprocal_motion_config_t.pos_tar1_p;}
+                reciprocal_motion_config_t.pos_tar1_p = axis->reciprocal_motion_config.pos_tar1_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.pos_tar2_p = reciprocal_motion_config_t.pos_tar2_p;}
+                reciprocal_motion_config_t.pos_tar2_p = axis->reciprocal_motion_config.pos_tar2_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.dwell_time_s = reciprocal_motion_config_t.dwell_time_s;}
+                reciprocal_motion_config_t.dwell_time_s = axis->reciprocal_motion_config.dwell_time_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.profile_velocity_p_s = reciprocal_motion_config_t.profile_velocity_p_s;}
+                reciprocal_motion_config_t.profile_velocity_p_s = axis->reciprocal_motion_config.profile_velocity_p_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.profile_acc_p_ss = reciprocal_motion_config_t.profile_acc_p_ss;}
+                reciprocal_motion_config_t.profile_acc_p_ss = axis->reciprocal_motion_config.profile_acc_p_ss;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.profile_dec_p_ss = reciprocal_motion_config_t.profile_dec_p_ss;}
+                reciprocal_motion_config_t.profile_dec_p_ss = axis->reciprocal_motion_config.profile_dec_p_ss;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reciprocal_motion_config.dt_s = reciprocal_motion_config_t.dt_s;}
+                reciprocal_motion_config_t.dt_s = axis->reciprocal_motion_config.dt_s;
                 mavlink_msg_reciprocalmotionconfig_encode(sys_id, comp_id, &send_msg, (mavlink_reciprocalmotionconfig_t *)&reciprocal_motion_config_t);
                 break;
             case MAVLINK_MSG_ID_ReciprocalMotionOutput:
@@ -1187,11 +1283,17 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_ReferenceSignalConfig:
                 mavlink_msg_referencesignalconfig_decode(&msg, (mavlink_referencesignalconfig_t *)&reference_signal_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.dt_s = reference_signal_config_t.dt_s;}
+                reference_signal_config_t.dt_s = axis->reference_signal_config.dt_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.signal_type = reference_signal_config_t.signal_type;}
+                reference_signal_config_t.signal_type = axis->reference_signal_config.signal_type;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.amp = reference_signal_config_t.amp;}
+                reference_signal_config_t.amp = axis->reference_signal_config.amp;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.frq_Hz = reference_signal_config_t.frq_Hz;}
+                reference_signal_config_t.frq_Hz = axis->reference_signal_config.frq_Hz;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.bias = reference_signal_config_t.bias;}
+                reference_signal_config_t.bias = axis->reference_signal_config.bias;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->reference_signal_config.signal_target = reference_signal_config_t.signal_target;}
+                reference_signal_config_t.signal_target = axis->reference_signal_config.signal_target;
                 mavlink_msg_referencesignalconfig_encode(sys_id, comp_id, &send_msg, (mavlink_referencesignalconfig_t *)&reference_signal_config_t);
                 break;
             case MAVLINK_MSG_ID_ReferenceSignalOutput:
@@ -1447,9 +1549,13 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_MitCtlInput:
                 mavlink_msg_mitctlinput_decode(&msg, (mavlink_mitctlinput_t *)&mit_ctl_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_input.tq_set_NM = mit_ctl_input_t.tq_set_NM;}
+                mit_ctl_input_t.tq_set_NM = axis->mit_ctl_input.tq_set_NM;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_input.pos_tar_p = mit_ctl_input_t.pos_tar_p;}
+                mit_ctl_input_t.pos_tar_p = axis->mit_ctl_input.pos_tar_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_input.iq_max_A = mit_ctl_input_t.iq_max_A;}
+                mit_ctl_input_t.iq_max_A = axis->mit_ctl_input.iq_max_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_input.speed_tar_p_s = mit_ctl_input_t.speed_tar_p_s;}
+                mit_ctl_input_t.speed_tar_p_s = axis->mit_ctl_input.speed_tar_p_s;
                 mavlink_msg_mitctlinput_encode(sys_id, comp_id, &send_msg, (mavlink_mitctlinput_t *)&mit_ctl_input_t);
                 break;
             case MAVLINK_MSG_ID_MitCtlConfig:
@@ -1457,7 +1563,9 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
                 axis->mit_ctl_config.kp_pos_NM_rad = mit_ctl_config_t.kp_pos_NM_rad;
                 axis->mit_ctl_config.kd_spd_NM_rad_s = mit_ctl_config_t.kd_spd_NM_rad_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_config.enc_line_inv_p_n = mit_ctl_config_t.enc_line_inv_p_n;}
+                mit_ctl_config_t.enc_line_inv_p_n = axis->mit_ctl_config.enc_line_inv_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->mit_ctl_config.kt_NM_A = mit_ctl_config_t.kt_NM_A;}
+                mit_ctl_config_t.kt_NM_A = axis->mit_ctl_config.kt_NM_A;
                 mavlink_msg_mitctlconfig_encode(sys_id, comp_id, &send_msg, (mavlink_mitctlconfig_t *)&mit_ctl_config_t);
                 break;
             case MAVLINK_MSG_ID_MitCtlOutput:
@@ -1485,8 +1593,11 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_LoadPosSensorConfig:
                 mavlink_msg_loadpossensorconfig_decode(&msg, (mavlink_loadpossensorconfig_t *)&load_pos_sensor_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->load_pos_sensor_config.enc_line_p_n = load_pos_sensor_config_t.enc_line_p_n;}
+                load_pos_sensor_config_t.enc_line_p_n = axis->load_pos_sensor_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->load_pos_sensor_config.init_pos_p = load_pos_sensor_config_t.init_pos_p;}
+                load_pos_sensor_config_t.init_pos_p = axis->load_pos_sensor_config.init_pos_p;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->load_pos_sensor_config.dir = load_pos_sensor_config_t.dir;}
+                load_pos_sensor_config_t.dir = axis->load_pos_sensor_config.dir;
                 mavlink_msg_loadpossensorconfig_encode(sys_id, comp_id, &send_msg, (mavlink_loadpossensorconfig_t *)&load_pos_sensor_config_t);
                 break;
             case MAVLINK_MSG_ID_LoadPosSensorOutput:
@@ -1532,7 +1643,9 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_SimPlantInput:
                 mavlink_msg_simplantinput_decode(&msg, (mavlink_simplantinput_t *)&sim_plant_input_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){memcpy(axis->sim_plant_input.uabc_tar_V, sim_plant_input_t.uabc_tar_V, sizeof(sim_plant_input_t.uabc_tar_V));}
+                memcpy(sim_plant_input_t.uabc_tar_V, axis->sim_plant_input.uabc_tar_V, sizeof(sim_plant_input_t.uabc_tar_V));
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_input.tl_Nm = sim_plant_input_t.tl_Nm;}
+                sim_plant_input_t.tl_Nm = axis->sim_plant_input.tl_Nm;
                 mavlink_msg_simplantinput_encode(sys_id, comp_id, &send_msg, (mavlink_simplantinput_t *)&sim_plant_input_t);
                 break;
             case MAVLINK_MSG_ID_SimPlantOutput:
@@ -1542,24 +1655,43 @@ void MavlinkRecvCallback(Axis *axis, AxisDw *axis_dw, uint8_t rx_data[], uint32_
             case MAVLINK_MSG_ID_SimPlantConfig:
                 mavlink_msg_simplantconfig_decode(&msg, (mavlink_simplantconfig_t *)&sim_plant_config_t);
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.b = sim_plant_config_t.b;}
+                sim_plant_config_t.b = axis->sim_plant_config.b;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.fc = sim_plant_config_t.fc;}
+                sim_plant_config_t.fc = axis->sim_plant_config.fc;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.flux = sim_plant_config_t.flux;}
+                sim_plant_config_t.flux = axis->sim_plant_config.flux;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.kt = sim_plant_config_t.kt;}
+                sim_plant_config_t.kt = axis->sim_plant_config.kt;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.j = sim_plant_config_t.j;}
+                sim_plant_config_t.j = axis->sim_plant_config.j;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.ld = sim_plant_config_t.ld;}
+                sim_plant_config_t.ld = axis->sim_plant_config.ld;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.lq = sim_plant_config_t.lq;}
+                sim_plant_config_t.lq = axis->sim_plant_config.lq;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.peak_current_A = sim_plant_config_t.peak_current_A;}
+                sim_plant_config_t.peak_current_A = axis->sim_plant_config.peak_current_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.pn = sim_plant_config_t.pn;}
+                sim_plant_config_t.pn = axis->sim_plant_config.pn;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.r = sim_plant_config_t.r;}
+                sim_plant_config_t.r = axis->sim_plant_config.r;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.rated_current_A = sim_plant_config_t.rated_current_A;}
+                sim_plant_config_t.rated_current_A = axis->sim_plant_config.rated_current_A;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.speed_max_rpm = sim_plant_config_t.speed_max_rpm;}
+                sim_plant_config_t.speed_max_rpm = axis->sim_plant_config.speed_max_rpm;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.dt_s = sim_plant_config_t.dt_s;}
+                sim_plant_config_t.dt_s = axis->sim_plant_config.dt_s;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.enc_line_p_n = sim_plant_config_t.enc_line_p_n;}
+                sim_plant_config_t.enc_line_p_n = axis->sim_plant_config.enc_line_p_n;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.j_inv = sim_plant_config_t.j_inv;}
+                sim_plant_config_t.j_inv = axis->sim_plant_config.j_inv;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.ld_inv = sim_plant_config_t.ld_inv;}
+                sim_plant_config_t.ld_inv = axis->sim_plant_config.ld_inv;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.lq_inv = sim_plant_config_t.lq_inv;}
+                sim_plant_config_t.lq_inv = axis->sim_plant_config.lq_inv;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.enc_line_init_pos_P = sim_plant_config_t.enc_line_init_pos_P;}
+                sim_plant_config_t.enc_line_init_pos_P = axis->sim_plant_config.enc_line_init_pos_P;
                 if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){axis->sim_plant_config.enc_noise = sim_plant_config_t.enc_noise;}
+                sim_plant_config_t.enc_noise = axis->sim_plant_config.enc_noise;
                 mavlink_msg_simplantconfig_encode(sys_id, comp_id, &send_msg, (mavlink_simplantconfig_t *)&sim_plant_config_t);
                 break;
             case MAVLINK_MSG_ID_AppDebugParam:
